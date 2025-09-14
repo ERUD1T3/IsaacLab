@@ -78,6 +78,7 @@ import robomimic.utils.file_utils as FileUtils
 import robomimic.utils.obs_utils as ObsUtils
 import robomimic.utils.torch_utils as TorchUtils
 import robomimic.utils.train_utils as TrainUtils
+from robomimic.utils.train_utils import get_exp_dir
 from robomimic.algo import algo_factory
 from robomimic.config import Config, config_factory
 from robomimic.utils.log_utils import DataLogger, PrintLogger
@@ -95,14 +96,16 @@ def normalize_hdf5_actions(config: Config, log_dir: str) -> str:
         log_dir: Directory to save normalization parameters.
 
     Returns:
-        Path to the normalized dataset.
+        Dataset config list for robomimic v0.5.0 (format: [{"path": "..."}]).
     """
-    base, ext = os.path.splitext(config.train.data)
+    # Handle robomimic v0.5.0 format - extract path from list of configs
+    dataset_path = config.train.data[0]["path"] if isinstance(config.train.data, list) else config.train.data
+    base, ext = os.path.splitext(dataset_path)
     normalized_path = base + "_normalized" + ext
 
     # Copy the original dataset
     print(f"Creating normalized dataset at {normalized_path}")
-    shutil.copyfile(config.train.data, normalized_path)
+    shutil.copyfile(dataset_path, normalized_path)
 
     # Open the new dataset and normalize the actions
     with h5py.File(normalized_path, "r+") as f:
@@ -130,7 +133,8 @@ def normalize_hdf5_actions(config: Config, log_dir: str) -> str:
             f.write(f"min: {min}\n")
             f.write(f"max: {max}\n")
 
-    return normalized_path
+    # Return in the format expected by robomimic v0.5.0
+    return [{"path": normalized_path}]
 
 
 def train(config: Config, device: str, log_dir: str, ckpt_dir: str, video_dir: str):
@@ -164,16 +168,20 @@ def train(config: Config, device: str, log_dir: str, ckpt_dir: str, video_dir: s
     # read config to set up metadata for observation modalities (e.g. detecting rgb observations)
     ObsUtils.initialize_obs_utils_with_config(config)
 
-    # make sure the dataset exists
-    dataset_path = os.path.expanduser(config.train.data)
+    # make sure the dataset exists - handle robomimic v0.5.0 format
+    dataset_path = config.train.data[0]["path"] if isinstance(config.train.data, list) else config.train.data
+    dataset_path = os.path.expanduser(dataset_path)
     if not os.path.exists(dataset_path):
         raise FileNotFoundError(f"Dataset at provided path {dataset_path} not found!")
 
     # load basic metadata from training file
     print("\n============= Loaded Environment Metadata =============")
-    env_meta = FileUtils.get_env_metadata_from_dataset(dataset_path=config.train.data)
+    env_meta = FileUtils.get_env_metadata_from_dataset(dataset_path=dataset_path)
+    # Create dataset_config for robomimic v0.5.0 compatibility
+    dataset_config = {"path": dataset_path}
+    action_keys = ["actions"]  # Isaac Lab uses "actions" as the action key
     shape_meta = FileUtils.get_shape_metadata_from_dataset(
-        dataset_path=config.train.data, all_obs_keys=config.all_obs_keys, verbose=True
+        dataset_config=dataset_config, action_keys=action_keys, all_obs_keys=config.all_obs_keys, verbose=True
     )
 
     if config.experiment.env is not None:
@@ -379,7 +387,8 @@ def main(args: argparse.Namespace):
         raise ValueError("Please provide a task name through CLI arguments.")
 
     if args.dataset is not None:
-        config.train.data = args.dataset
+        # Format for robomimic v0.5.0 - expects list of dataset configs
+        config.train.data = [{"path": args.dataset}]
 
     if args.name is not None:
         config.experiment.name = args.name
@@ -390,7 +399,7 @@ def main(args: argparse.Namespace):
     # change location of experiment directory
     config.train.output_dir = os.path.abspath(os.path.join("./logs", args.log_dir, args.task))
 
-    log_dir, ckpt_dir, video_dir = TrainUtils.get_exp_dir(config)
+    log_dir, ckpt_dir, video_dir, exp_dir = get_exp_dir(config)
 
     if args.normalize_training_actions:
         config.train.data = normalize_hdf5_actions(config, log_dir)

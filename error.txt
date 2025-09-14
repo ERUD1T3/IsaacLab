@@ -1,0 +1,49 @@
+[3gH    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H   [INFO] Using python from: /home/paperspace/miniconda3/envs/bot/bin/python
+[Warning] [simulation_app.simulation_app] Modules: ['omni.kit_app'] were loaded before SimulationApp was started and might not be loaded correctly.
+[Warning] [simulation_app.simulation_app] Please check to make sure no extra omniverse or pxr modules are imported before the call to SimulationApp(...)
+Loading user config located at: '/home/paperspace/miniconda3/envs/bot/lib/python3.10/site-packages/omni/data/Kit/Isaac-Sim/4.5/user.config.json'
+[Info] [carb] Logging to file: /home/paperspace/miniconda3/envs/bot/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20250909_063012.log
+2025-09-09 13:30:12 [0ms] [Warning] [omni.kit.app.plugin] No crash reporter present, dumps uploading isn't available.
+2025-09-09 13:30:12 [5ms] [Warning] [omni.ext.plugin] [ext: rendering_modes] Extensions config 'extension.toml' doesn't exist '/home/paperspace/Desktop/IsaacLab/apps/isaacsim_4_5/rendering_modes' or '/home/paperspace/Desktop/IsaacLab/apps/isaacsim_4_5/rendering_modes/config'
+2025-09-09 13:30:13 [148ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2025-09-09 13:30:13 [232ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2025-09-09 13:30:13 [513ms] [Warning] [omni.datastore] OmniHub is inaccessible
+2025-09-09 13:30:13 [599ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2025-09-09 13:30:17 [4,644ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2025-09-09 13:30:17 [4,644ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 535.183.01    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA RTX A4000                 | Yes: 0 |     | 16622   MB | 10de      | 0          |
+|     |                                  |        |     |            | 24b0      | 9153e741.. |
+|     |                                  |        |     |            | 0         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-124-generic
+| Processor: Intel(R) Xeon(R) Gold 5315Y CPU @ 3.20GHz
+| Cores: 8 | Logical Cores: 8
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 45140 | Free Memory: 41338
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2025-09-09 13:30:18 [5,385ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2025-09-09 13:30:18 [5,385ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2025-09-09 13:30:18 [5,393ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2025-09-09 13:30:18 [5,393ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2025-09-09 13:30:18 [5,400ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2025-09-09 13:30:18 [5,400ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2025-09-09 13:30:18 [5,410ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2025-09-09 13:30:18 [5,410ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2025-09-09 13:30:18 [5,412ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2025-09-09 13:30:18 [5,412ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2025-09-09 13:30:18 [5,413ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2025-09-09 13:30:18 [5,413ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2025-09-09 13:30:18 [5,675ms] [Warning] [omni.graph.visualization.nodes._impl.extension] No Viewport Window to add omni.graph.visualization.nodes-2.1.1 scene to
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/paperspace/Desktop/IsaacLab/apps/isaacsim_4_5/isaaclab.python.headless.kit
+2025-09-09 13:30:19 [6,322ms] [Warning] [omni.fabric.plugin] gFabricState->gUsdStageToSimStageWithHistoryMap had 1 outstanding SimStageWithHistory(s) at shutdown
+2025-09-09 13:30:19 [6,323ms] [Warning] [carb] Recursive unloadAllPlugins() detected!

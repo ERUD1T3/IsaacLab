@@ -112,7 +112,15 @@ def rollout(policy, env, success_term, horizon, device):
         traj["obs"].append(obs)
 
         # Compute actions
-        actions = policy(obs)
+        # Fix for diffusion policy with observation_horizon=2: duplicate observations
+        obs_for_policy = {}
+        for key, value in obs.items():
+            if isinstance(value, torch.Tensor):
+                # Stack the observation to create 2 timesteps (observation_horizon=2)
+                obs_for_policy[key] = torch.stack([value, value], dim=0).unsqueeze(0)  # [1, 2, ...]
+            else:
+                obs_for_policy[key] = value
+        actions = policy(obs_for_policy)
 
         # Unnormalize actions
         if args_cli.norm_factor_min is not None and args_cli.norm_factor_max is not None:
